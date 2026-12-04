@@ -1,0 +1,82 @@
+name: Build Lemon RTP
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-1_21_11:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (for Paper 1.21.11)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build Lemon RTP for Paper 1.21.11
+        run: mvn -B clean package -Ppaper-1-21-11
+
+      - name: Upload JAR (Paper 1.21.11)
+        uses: actions/upload-artifact@v4
+        with:
+          name: LemonRTP-1.21.11
+          path: target/LemonRTP-*.jar
+
+  build-26_x:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25 (for Paper 26.2 / 26.3)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build Lemon RTP for Paper 26.3
+        run: mvn -B clean package -Ppaper-26-x
+
+      - name: Upload JAR (Paper 26.2-26.3)
+        uses: actions/upload-artifact@v4
+        with:
+          name: LemonRTP-26.x
+          path: target/LemonRTP-*.jar
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build-1_21_11, build-26_x]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Paper 1.21.11 JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: LemonRTP-1.21.11
+          path: artifacts/1.21.11
+
+      - name: Download Paper 26.x JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: LemonRTP-26.x
+          path: artifacts/26.x
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/1.21.11/LemonRTP-*.jar
+            artifacts/26.x/LemonRTP-*.jar
+          generate_release_notes: true
