@@ -1,0 +1,95 @@
+# ==============================================================================
+#                        LEMON RTP - CONFIGURATION
+#  Pure ASCII / English configuration (No resource pack required)
+#  Optional soft-dependency: PlaceholderAPI
+#  Commands:
+#    /lemonrtp (or /rtp)              -> Open Overworld / Nether selection GUI
+#    /lemonrtp overworld (or nether)  -> Start cinematic RTP sequence
+#    /lemonrtp reload                 -> Reload config.yml live
+# ==============================================================================
+
+header:
+  banner: "&8&m------------------&r &8[ &e&lLEMON RTP &8] &8&m------------------"
+  prefix: "&8[&eLemonRTP&8] &7>> "
+
+messages:
+  no-permission: "&cYou do not have permission to use this command."
+  player-only: "&cOnly players can use RTP."
+  invalid-world: "&cSupported targets: &eoverworld &7or &enether&7."
+  world-not-found: "&cTarget world not found: &f%world%"
+  already-active: "&eYou already have an active RTP sequence!"
+  cooldown-chat: "&ePlease wait &6%seconds%s &ebefore using RTP again."
+  cancelled-sneak: "&cRTP takeoff cancelled because you sneaked."
+  skipped-landing: "&aSkipped landing camera! Enjoy &e%biome%&a."
+  reloaded: "&aConfiguration reloaded successfully."
+
+actionbar:
+  enabled: true
+  countdown: "&eTeleporting in &6%seconds%s&e! Don't move!"
+  takeoff: "&a&lRTP &7TAKING OFF FROM THE &e%world_upper%"
+  loading-chunks: "&e&lLOADING CHUNKS... PLEASE WAIT"
+  landing-skip: "&a&l%seconds%s &e%biome% &8| &7SHIFT TO SKIP"
+  cooldown: "&cCooldown: &f%seconds%s &7remaining"
+
+titles:
+  enabled: true
+  countdown-title: "&e&lTELEPORTING"
+  countdown-subtitle: "&fTELEPORTING IN &e&l%seconds%&f SECONDS..."
+  takeoff-title: "&d&lTELEPORTING"
+  takeoff-subtitle: "&7SNEAK TO CANCEL TAKEOFF"
+  landing-title: "&a&lTELEPORTED"
+  landing-subtitle: "&7YOU HAVE BEEN SUCCESSFULLY TELEPORTED &8- &e%biome%"
+  fade-in: 2
+  stay: 15
+  fade-out: 5
+
+cinematic:
+  countdown-seconds: 3
+  cancel-on-sneak: true
+  skip-landing-on-sneak: true
+  takeoff-height: 24.0
+  takeoff-ticks: 45
+  landing-start-height: 28.0
+  landing-ticks: 45
+  settle-ticks: 30
+  camera-smoothness: 0.25
+
+protection:
+  enabled: true
+  duration-seconds: 6
+  overworld: true
+  nether: true
+
+settings:
+  radius: 3500
+  cooldown-seconds: 30
+  worlds:
+    overworld: world
+    nether: world_nether
+
+sounds:
+  countdown-tick:
+    enabled: true
+    sound: "minecraft:block.note_block.pling"
+    volume: 0.9
+    pitch: 1.2
+  takeoff-start:
+    enabled: true
+    sound: "minecraft:entity.ender_dragon.flap"
+    volume: 1.0
+    pitch: 0.85
+  teleport-whoosh:
+    enabled: true
+    sound: "minecraft:entity.enderman.teleport"
+    volume: 1.1
+    pitch: 0.9
+  landing-complete:
+    enabled: true
+    sound: "minecraft:entity.player.levelup"
+    volume: 0.9
+    pitch: 1.25
+  cancel-sound:
+    enabled: true
+    sound: "minecraft:entity.villager.no"
+    volume: 0.9
+    pitch: 1.0
