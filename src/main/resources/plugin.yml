@@ -1,0 +1,24 @@
+name: LemonRTP
+version: 1.7.0
+main: com.lemonmc.rtp.LemonRTPPlugin
+api-version: '1.21'
+author: Kim Long (qeiwt)
+description: Standalone animated Random Teleport plugin (Overworld & Nether) for Paper with 3D model animation (BlockDisplay & ItemDisplay), arrival protection, ActionBar, cooldown, reload, and custom sounds.
+
+commands:
+  lemonrtp:
+    description: Lemon RTP menu, random teleport, or reload
+    aliases: [rtp, wild]
+    usage: /lemonrtp [overworld|nether|reload]
+    permission: lemonrtp.use
+
+permissions:
+  lemonrtp.use:
+    description: Allows using Lemon RTP and its GUI
+    default: true
+  lemonrtp.reload:
+    description: Allows reloading Lemon RTP config
+    default: op
+  lemonrtp.bypass.cooldown:
+    description: Bypass Lemon RTP cooldown
+    default: op
