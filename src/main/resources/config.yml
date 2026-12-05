@@ -1,0 +1,102 @@
+# ==============================================================================
+#                        LEMON RTP - CONFIGURATION
+#  Pure ASCII / English configuration (No resource pack required)
+#  Grounded Camera Lift + Orbiting Grass Blocks + Clean Title + Chat Coords
+#  Optional soft-dependency: PlaceholderAPI
+# ==============================================================================
+
+header:
+  banner: "&8&m------------------&r &8[ &e&lLEMON RTP &8] &8&m------------------"
+  prefix: "&8[&eLemonRTP&8] &7>> "
+
+messages:
+  no-permission: "&cYou do not have permission to use this command."
+  player-only: "&cOnly players can use RTP."
+  invalid-world: "&cSupported targets: &eoverworld &7or &enether&7."
+  world-not-found: "&cTarget world not found: &f%world%"
+  already-active: "&eYou already have an active RTP sequence!"
+  cooldown-chat: "&ePlease wait &6%seconds%s &ebefore using RTP again."
+  cancelled-sneak: "&cRTP cancelled because you sneaked."
+  skipped-landing: "&aSkipped arrival effect."
+  reloaded: "&aConfiguration reloaded successfully."
+  teleport-alert-chat: "&8[&eLemonRTP&8] &aTeleported to &eX: &f%x%&a, &eY: &f%y%&a, &eZ: &f%z% &7(&f%world%&7)"
+
+actionbar:
+  enabled: true
+  countdown: "&eTeleporting in &6%seconds%s&e! Don't move!"
+  takeoff: "&a&lRTP &7CAMERA LIFT &e%hop_blocks% BLOCKS &8| &7SHIFT TO CANCEL"
+  loading-chunks: "&e&lLOADING CHUNKS... PLEASE WAIT"
+  landing-skip: "&a&l%seconds%s &8| &7SHIFT TO SKIP"
+  cooldown: "&cCooldown: &f%seconds%s &7remaining"
+
+titles:
+  enabled: true
+  countdown-title: "&e&lTELEPORTING"
+  countdown-subtitle: "&fTELEPORTING IN &e&l%seconds%&f SECONDS..."
+  takeoff-title: "&d&lTELEPORTING"
+  takeoff-subtitle: "&7SNEAK TO CANCEL"
+  landing-title: "&a&lTELEPORTED"
+  landing-subtitle: "&aYOU HAVE RANDOM TELEPORTED"
+  fade-in: 2
+  stay: 15
+  fade-out: 5
+
+cinematic:
+  countdown-seconds: 3
+  cancel-on-sneak: true
+  skip-landing-on-sneak: true
+  # Camera lift height in blocks (player stays grounded/safe with zero ceiling/fall damage)
+  hop-height-blocks: 4.0
+  # Duration in ticks for the camera lift + orbiting grass blocks
+  takeoff-ticks: 36
+  # Camera pull-back distance and height during lift
+  freelook-back-distance: 3.4
+  freelook-height: 1.55
+  # Orbiting grass blocks around the player
+  grass-block-count: 8
+  grass-orbit-radius: 1.45
+  grass-orbit-height: 1.05
+  grass-base-spin-speed: 0.06
+  grass-max-spin-speed: 0.36
+  # Dissolve grass blocks on arrival
+  dissolve-ticks: 24
+
+protection:
+  enabled: true
+  duration-seconds: 6
+  overworld: true
+  nether: true
+
+settings:
+  radius: 3500
+  cooldown-seconds: 30
+  worlds:
+    overworld: world
+    nether: world_nether
+
+sounds:
+  countdown-tick:
+    enabled: true
+    sound: "minecraft:block.note_block.pling"
+    volume: 0.9
+    pitch: 1.2
+  takeoff-start:
+    enabled: true
+    sound: "minecraft:entity.ender_dragon.flap"
+    volume: 0.85
+    pitch: 1.0
+  teleport-whoosh:
+    enabled: true
+    sound: "minecraft:entity.enderman.teleport"
+    volume: 1.1
+    pitch: 0.9
+  landing-complete:
+    enabled: true
+    sound: "minecraft:entity.player.levelup"
+    volume: 0.9
+    pitch: 1.25
+  cancel-sound:
+    enabled: true
+    sound: "minecraft:entity.villager.no"
+    volume: 0.9
+    pitch: 1.0
