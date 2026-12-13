@@ -1,0 +1,29 @@
+settings:
+  target-world: "world"
+  allow-from-other-worlds: false
+  min-distance: 100
+  max-distance: 10000
+  max-attempts: 40
+  cooldown-seconds: 30
+  delay-seconds: 3
+  cancel-on-move: true
+  cancel-on-damage: true
+  save-last-location: true
+
+animation:
+  enabled: true
+  vortex-particles: true
+  vortex-particle-type: "SOUL_FIRE_FLAME"
+  arrival-particle-type: "END_ROD"
+  camera-tilt-illusion: true
+  camera-pitch-lift: -22.0
+  sound-tick: "BLOCK_NOTE_BLOCK_PLING"
+  sound-teleport: "ENTITY_ENDERMAN_TELEPORT"
+  sound-cancel: "ENTITY_VILLAGER_NO"
+
+biome-alert:
+  show-title: true
+  title-fade-in-ticks: 8
+  title-stay-ticks: 45
+  title-fade-out-ticks: 12
+  show-chat-details: true
