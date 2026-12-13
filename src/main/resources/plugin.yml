@@ -1,0 +1,26 @@
+name: LemonRTP
+version: '${version}'
+main: com.lemonmc.lemonrtp.LemonRTPPlugin
+api-version: '1.21'
+author: Crownixed
+description: Custom RTP plugin supporting Overworld, Nether, and exiting The End with two core permissions (use & admin).
+
+commands:
+  rtp:
+    description: Random teleport in Overworld, Nether, or out of The End
+    usage: /rtp
+    aliases: [wild, randomtp]
+    permission: lemonrtp.use
+  lemonrtp:
+    description: Manage LemonRTP plugin
+    usage: /lemonrtp <rtp <player>|reload|help>
+    aliases: [lrtp]
+    permission: lemonrtp.admin
+
+permissions:
+  lemonrtp.use:
+    description: Permission to use /rtp with configured cooldown and delay
+    default: true
+  lemonrtp.admin:
+    description: Admin permission for /lemonrtp commands, reload, and bypassing cooldown/delay limits
+    default: op
