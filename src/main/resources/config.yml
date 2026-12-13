@@ -1,0 +1,73 @@
+settings:
+  overworld-name: "world"
+  nether-world-name: "world_nether"
+  end-world-name: "world_the_end"
+  allow-rtp-in-overworld: true
+  allow-rtp-in-nether: true
+  allow-rtp-out-of-end: true
+  end-exit-target: "BOTH"
+  min-distance: 100
+  max-distance: 1500
+  max-attempts: 25
+  cooldown-seconds: 55
+  delay-seconds: 5
+  cancel-on-move: true
+  cancel-on-damage: true
+  save-last-location: true
+
+gui:
+  enabled: true
+  title: "<black>ʀᴀɴᴅᴏᴍ ᴛᴇʟᴇᴘᴏʀᴛ</black>"
+  rows: 3
+  overworld-slot: 11
+  nether-slot: 15
+  close-slot: 22
+
+sounds:
+  gui-open: "UI_BUTTON_CLICK"
+  countdown-tick: "BLOCK_NOTE_BLOCK_PLING"
+  countdown-volume: 0.7
+  countdown-pitch: 1.2
+  teleport-sound: "ENTITY_ENDERMAN_TELEPORT"
+  teleport-volume: 1.0
+  teleport-pitch: 1.0
+  cancel-sound: "ENTITY_VILLAGER_NO"
+
+countdown-screen:
+  enabled: true
+  title-top: "<bold><gradient:#55FF55:#Aaff00>{count}</gradient></bold>"
+  subtitle-countdown: "<white>ᴛᴇʟᴇᴘᴏʀᴛɪɴɢ... ꜱᴛᴀɴᴅ ꜱᴛɪʟʟ</white>"
+  actionbar-countdown: "<gray>ᴛᴇʟᴇᴘᴏʀᴛɪɴɢ ᴛᴏ <green>{target}</green> ɪɴ <yellow>{count}ꜱ</yellow></gray>"
+  fade-in-ticks: 1
+  stay-ticks: 22
+  fade-out-ticks: 2
+
+biome-alert:
+  show-title: true
+  title-fade-in-ticks: 8
+  title-stay-ticks: 55
+  title-fade-out-ticks: 12
+  show-chat-details: true
+  default-color: "<gradient:#55FF55:#55FFFF>"
+  biome-colors:
+    jungle: "<gradient:#00FF55:#55FF00>"
+    sparse_jungle: "<gradient:#22EE55:#88FF44>"
+    bamboo_jungle: "<gradient:#55FF33:#AAFF00>"
+    forest: "<gradient:#33CC33:#66FF66>"
+    birch_forest: "<gradient:#AAFF77:#FFFF88>"
+    dark_forest: "<gradient:#117722:#44AA44>"
+    plains: "<gradient:#88FF55:#CCFF66>"
+    desert: "<gradient:#FFDD44:#FF9922>"
+    savanna: "<gradient:#FFCC33:#DD8822>"
+    taiga: "<gradient:#33AA88:#66DDAA>"
+    snowy_plains: "<gradient:#CCFFFF:#FFFFFF>"
+    cherry_grove: "<gradient:#FF88CC:#FFCCEE>"
+    swamp: "<gradient:#558844:#88AA55>"
+    mangrove_swamp: "<gradient:#449955:#77BB66>"
+    ocean: "<gradient:#2288FF:#55CCFF>"
+    beach: "<gradient:#FFEE88:#FFCC55>"
+    nether_wastes: "<gradient:#FF5533:#FF2200>"
+    crimson_forest: "<gradient:#FF3355:#AA1133>"
+    warped_forest: "<gradient:#22DDCC:#118899>"
+    soul_sand_valley: "<gradient:#66CCFF:#4488BB>"
+    basalt_deltas: "<gradient:#888899:#444455>"
