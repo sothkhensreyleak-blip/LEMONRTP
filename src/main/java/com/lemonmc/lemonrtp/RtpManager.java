@@ -83,7 +83,6 @@ public class RtpManager implements Listener {
                 && plugin.getConfig().getBoolean("settings.admin-bypass-delay", false);
     }
 
-
     public long getCooldownSecondsLeft(UUID uuid) {
         Long expiresAt = cooldowns.get(uuid);
         if (expiresAt == null) return 0L;
@@ -111,10 +110,7 @@ public class RtpManager implements Listener {
             if (!plugin.getConfig().getBoolean("settings.allow-rtp-in-overworld", true)) {
                 return false;
             }
-            if (requestedEnv == World.Environment.NORMAL) {
-                return true;
-            }
-            if (requestedEnv == World.Environment.NETHER) {
+            if (requestedEnv == World.Environment.NORMAL || requestedEnv == World.Environment.NETHER) {
                 return true;
             }
             if (requestedEnv == World.Environment.THE_END) {
@@ -156,7 +152,8 @@ public class RtpManager implements Listener {
         return false;
     }
 
-    public void startRtp(Player player) {        World.Environment currentEnv = player.getWorld().getEnvironment();
+    public void startRtp(Player player) {
+        World.Environment currentEnv = player.getWorld().getEnvironment();
         if (currentEnv == World.Environment.THE_END) {
             if (!plugin.getConfig().getBoolean("settings.allow-rtp-out-of-end", true)) {
                 player.sendMessage(messages.parse("wrong-world", Map.of()));
@@ -684,5 +681,4 @@ public class RtpManager implements Listener {
         }
         cancelSwoop(uuid, event.getPlayer(), true);
     }
-
-
+}
