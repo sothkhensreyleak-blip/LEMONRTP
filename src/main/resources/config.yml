@@ -14,6 +14,7 @@ settings:
   min-distance: 100
   max-distance: 1500
   max-attempts: 25
+  preload-radius: 3        # chunks preloaded around the landing spot (0 = off)
   cooldown-seconds: 300
   delay-seconds: 3
   admin-bypass-cooldown: false
@@ -43,8 +44,11 @@ animation:
   wind-pitch: 1.15
   wind-interval-ticks: 6
   wind-stop-after-landing-seconds: 1.0
-  actionbar-landing: "<aqua>ʀᴛᴘ</aqua> <dark_gray>|</dark_gray> <white>ʟᴀɴᴅɪɴɢ ɪɴ {biome_color}{biome}</white>"
-  swoop-subtitle: "<yellow>▼ {height_meters} ᴍ</yellow>  <gray>ꜱʜɪꜰᴛ ᴛᴏ ꜱᴋɪᴘ</gray>"
+  bossbar:
+    enabled: true
+    color: BLUE
+    text: "<aqua>▣ RTP</aqua> <gray>landing in</gray> <white>{biome}</white>"
+  actionbar-flight: "<yellow>▼ {height_meters} m</yellow> <dark_gray>·</dark_gray> <gray>Shift to skip</gray>"
   landing-sound: "ENTITY_ENDERMAN_TELEPORT"
   landing-volume: 1.0
   landing-pitch: 1.0
@@ -59,11 +63,20 @@ sounds:
   teleport-pitch: 1.0
   cancel-sound: "ENTITY_VILLAGER_NO"
 
+loading-screen:
+  enabled: true
+  actionbar: "<yellow>⚡ RTP</yellow> <dark_gray>»</dark_gray> <white>LOADING CHUNKS... PLEASE WAIT</white>"
+
+chat-result:
+  line-1: "<aqua>▣</aqua> {biome_color}<bold>{biome_upper}</bold>"
+  line-2: "<gray>You landed in the <white>{target}</white> far away.</gray>"
+  line-3: "<gray>X <white>{x}</white> Y <white>{y}</white> Z <white>{z}</white></gray>"
+
 countdown-screen:
   enabled: true
-  title-top: "<bold><gradient:#FFE600:#FF9900>ᴛᴇʟᴇᴘᴏʀᴛɪɴɢ</gradient></bold>"
-  subtitle-countdown: "<white>ᴛᴇʟᴇᴘᴏʀᴛɪɴɢ ɪɴ <yellow>{count}</yellow> ꜱᴇᴄᴏɴᴅꜱ...</white>"
-  actionbar-countdown: "<yellow>ʀᴛᴘ</yellow> <dark_gray>»</dark_gray> <white>ᴛᴇʟᴇᴘᴏʀᴛɪɴɢ ɪɴ <yellow>{count}</yellow> ꜱᴇᴄᴏɴᴅꜱ... <red>(ᴅᴏɴ'ᴛ ᴍᴏᴠᴇ!)</red></white>"
+  title-top: "<bold><gradient:#FFE600:#FF9900>⚡ TELEPORTING ⚡</gradient></bold>"
+  subtitle-countdown: "<white>TELEPORTING IN <yellow>{count}</yellow> ⌚ SECONDS...</white>"
+  actionbar-countdown: "<yellow>⚡ RTP</yellow> <dark_gray>»</dark_gray> <white>TELEPORTING IN <yellow>{count}</yellow> ⌚ SECONDS... <red>(Don't move!)</red></white>"
   fade-in-ticks: 1
   stay-ticks: 22
   fade-out-ticks: 2
