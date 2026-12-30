@@ -1,0 +1,23 @@
+author: Crownixed
+paper-version: "1.21.11+"
+
+rtp-countdown-seconds: 3
+cancel-on-sneak: true
+max-search-radius: 2500
+safe-location-check: true
+avoid-claimed-lands: true
+
+takeoff:
+  enabled: true
+  max-lift-height: 160
+  duration-ticks: 80
+
+landing:
+  height: 120
+
+world-rules:
+  allow-overworld-to-end: false
+  allow-nether-to-end: false
+  allow-end-to-overworld: true
+  allow-end-to-nether: true
+  allow-end-to-end: true
