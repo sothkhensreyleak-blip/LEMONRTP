@@ -1,0 +1,14 @@
+# Gameplay settings for random rtp
+rtp-countdown-seconds: 3
+cancel-on-sneak: true
+max-search-radius: 2500
+safe-location-check: true
+avoid-claimed-lands: true
+
+# World-to-world rtp rules
+world-rules:
+  allow-overworld-to-end: false
+  allow-nether-to-end: false
+  allow-end-to-overworld: true
+  allow-end-to-nether: true
+  allow-end-to-end: true
